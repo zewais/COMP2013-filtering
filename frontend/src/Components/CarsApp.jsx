@@ -37,18 +37,18 @@ export default function CarApp() {
     }
   };
 
+  //This handler is still buggy
+
   const handleFilterColors = (e) => {
     const { value, checked } = e.target; // get value and checked status
 
     // If user selects "all", show all cars and clear selectedColors
-    if (value === "all") {
-      if (checked) {
-        setSelectedColors([]);
-        setCarsDisplay(carsFromDB);
-      }
+    if (value === "all" && checked) {
+      setSelectedColors([]);
+      setCarsDisplay(carsFromDB);
       return;
     }
-
+    //else the other check boxes
     setSelectedColors((prev) => {
       let next; // next state of selectedColors
       if (checked) {
